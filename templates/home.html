@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}M5 Mall Parking System{% endblock %}
+{% block content %}
+  <section class="home-hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> M5 MALL · PARKING OPERATIONS</p>
+      <h1>Arrive easy.<br><span>Park smarter.</span></h1>
+      <p class="hero-description">
+        A smoother parking experience starts here. Manage arrivals, available
+        spaces, and departures from one simple place.
+      </p>
+      <a class="button button-primary hero-login" href="{{ url_for('login') }}">
+        Login to your account <span aria-hidden="true">→</span>
+      </a>
+      <p class="hero-note">Secure access for M5 Mall attendants and managers</p>
+    </div>
+
+    <div class="parking-visual" role="img" aria-label="Illustration of cars parked in a modern mall parking area">
+      <div class="visual-header">
+        <span><i class="live-dot"></i> M5 PARKING</span>
+        <span class="level-tag">LEVEL P1</span>
+      </div>
+      <div class="visual-title">Your next stop,<br>made simple.</div>
+      <div class="parking-lot">
+        <div class="parking-bay bay-available"><span class="bay-number">01</span><span class="parking-p">P</span></div>
+        <div class="parking-bay bay-occupied"><span class="bay-number">02</span><span class="parking-p">P</span><div class="car-shape car-b"><i></i></div></div>
+        <div class="parking-bay bay-available"><span class="bay-number">03</span><span class="parking-p">P</span></div>
+        <div class="parking-bay bay-occupied"><span class="bay-number">04</span><span class="parking-p">P</span><div class="car-shape car-d"><i></i></div></div>
+      </div>
+      <div class="visual-footer">
+        <span><i class="legend-free"></i> Available</span>
+        <span><i class="legend-busy"></i> In use</span>
+        <span class="visual-arrow" aria-hidden="true">↗</span>
+      </div>
+      <div class="visual-orbit orbit-one"></div>
+      <div class="visual-orbit orbit-two"></div>
+    </div>
+  </section>
+
+  <section class="feature-row" aria-label="Parking system features">
+    <article class="feature-card">
+      <span class="feature-index">01</span>
+      <div><h2>Quick arrivals</h2><p>Find and assign the right space for every vehicle.</p></div>
+    </article>
+    <article class="feature-card">
+      <span class="feature-index">02</span>
+      <div><h2>Clear availability</h2><p>See free and occupied spaces at a glance.</p></div>
+    </article>
+    <article class="feature-card">
+      <span class="feature-index">03</span>
+      <div><h2>Simple departures</h2><p>Calculate parking charges right at checkout.</p></div>
+    </article>
+  </section>
+{% endblock %}

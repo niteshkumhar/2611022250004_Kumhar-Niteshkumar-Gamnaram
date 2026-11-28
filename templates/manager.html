@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Manager dashboard · M5 Mall Parking System{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> M5 MALL · MANAGER</p>
+      <h1>Current parking</h1>
+      <p class="muted">Read-only view of parked vehicles and available slots.</p>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="section-title"><h2>Parked vehicles</h2><span>{{ parked_vehicles|length }} currently parked</span></div>
+    {% if parked_vehicles %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vehicle number</th><th>Slot number</th><th>Type</th><th>Entry time</th></tr></thead>
+          <tbody>
+            {% for slot in parked_vehicles %}
+              <tr>
+                <td>{{ slot.vehicle_number }}</td>
+                <td>{{ slot.slot_number }}</td>
+                <td>{{ slot.vehicle_type|capitalize }}</td>
+                <td>{{ slot.entry_time|replace('T', ' ') }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-state">There are no vehicles parked right now.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <div class="section-title"><h2>All parking slots</h2><span>{{ slots|length }} total</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Slot number</th><th>Type</th><th>Status</th><th>Vehicle number</th></tr></thead>
+        <tbody>
+          {% for slot in slots %}
+            <tr>
+              <td>{{ slot.slot_number }}</td>
+              <td>{{ slot.vehicle_type|capitalize }}</td>
+              <td><span class="status {{ 'status-occupied' if slot.vehicle_number else 'status-free' }}">{{ 'Occupied' if slot.vehicle_number else 'Free' }}</span></td>
+              <td>{{ slot.vehicle_number or '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Staff login · M5 Mall Parking System{% endblock %}
+{% block content %}
+  <section class="login-layout">
+    <div class="login-intro">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> M5 MALL STAFF PORTAL</p>
+      <h1>Welcome to a<br><span>better way to park.</span></h1>
+      <p class="hero-description">Sign in to manage parking operations and keep every visit moving smoothly.</p>
+      <div class="login-roles">
+        <div class="role-symbol">A</div><div><strong>Attendant</strong><span>Vehicle entry and checkout</span></div>
+        <div class="role-symbol role-symbol-manager">M</div><div><strong>Manager</strong><span>Live parking overview</span></div>
+      </div>
+    </div>
+    <section class="login-card">
+      <div class="login-card-heading">
+        <span class="login-lock" aria-hidden="true">M5</span>
+        <p class="eyebrow">STAFF ACCESS</p>
+        <h2>Sign in</h2>
+        <p class="muted">Use your M5 Mall account to continue.</p>
+      </div>
+      <form method="post" class="form-stack">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" placeholder="Enter your username" required autofocus>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button class="button button-primary" type="submit">Login <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="login-footnote">Authorized M5 Mall attendants and managers only</p>
+      <a class="back-home" href="{{ url_for('index') }}"><span aria-hidden="true">←</span> Back to home</a>
+    </section>
+  </section>
+{% endblock %}

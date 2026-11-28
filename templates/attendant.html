@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Attendant dashboard · M5 Mall Parking System{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> M5 MALL · ATTENDANT</p>
+      <h1>Parking overview</h1>
+    </div>
+  </div>
+
+  <section class="stats">
+    <article class="stat-card"><span>Free slots</span><strong>{{ free_count }}</strong></article>
+    <article class="stat-card"><span>Occupied slots</span><strong>{{ occupied_count }}</strong></article>
+  </section>
+
+  <section class="panel">
+    <h2>Record vehicle entry</h2>
+    <form action="{{ url_for('vehicle_entry') }}" method="post" class="form-row">
+      <div>
+        <label for="entry-vehicle">Vehicle number</label>
+        <input id="entry-vehicle" name="vehicle_number" placeholder="e.g. GJ01AB1234" required>
+      </div>
+      <div>
+        <label for="vehicle-type">Vehicle type</label>
+        <select id="vehicle-type" name="vehicle_type" required>
+          <option value="">Select type</option>
+          <option value="car">Car</option>
+          <option value="bike">Bike</option>
+        </select>
+      </div>
+      <button class="button button-primary" type="submit">Park vehicle</button>
+    </form>
+  </section>
+
+  <section class="panel exit-panel">
+    <h2>Record vehicle exit</h2>
+    <form action="{{ url_for('vehicle_exit') }}" method="post" class="form-row">
+      <div>
+        <label for="exit-vehicle">Vehicle number</label>
+        <input id="exit-vehicle" name="vehicle_number" placeholder="e.g. GJ01AB1234" required>
+      </div>
+      <div>
+        <label for="exit-time">Exit date and time</label>
+        <input id="exit-time" name="exit_time" type="datetime-local" value="{{ now }}" required>
+      </div>
+      <button class="button button-primary" type="submit">Calculate charge</button>
+    </form>
+    <p class="hint">Part hours count as full hours. Charges start at Rs. 20 and are capped at Rs. 100.</p>
+
+    {% if exit_preview %}
+      <section class="charge-preview" aria-live="polite">
+        <div class="charge-details">
+          <p class="eyebrow">PAYMENT REVIEW</p>
+          <h3>{{ exit_preview.vehicle_number }} <span>· Slot {{ exit_preview.slot_number }}</span></h3>
+          <p>Entry: {{ exit_preview.entry_time }}</p>
+          <p>Exit: {{ exit_preview.exit_time }}</p>
+        </div>
+        <div class="charge-total">
+          <span>Amount due</span>
+          <strong>Rs. {{ exit_preview.charge }}</strong>
+        </div>
+        <div class="charge-actions">
+          <form action="{{ url_for('confirm_vehicle_exit') }}" method="post">
+            <button class="button button-paid" type="submit">Mark as paid &amp; exit</button>
+          </form>
+          <form action="{{ url_for('cancel_vehicle_exit') }}" method="post">
+            <button class="button button-outline" type="submit">Cancel</button>
+          </form>
+        </div>
+      </section>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <div class="section-title"><h2>All parking slots</h2><span>{{ slots|length }} total</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Slot number</th><th>Type</th><th>Status</th><th>Vehicle number</th></tr></thead>
+        <tbody>
+          {% for slot in slots %}
+            <tr>
+              <td>{{ slot.slot_number }}</td>
+              <td>{{ slot.vehicle_type|capitalize }}</td>
+              <td><span class="status {{ 'status-occupied' if slot.vehicle_number else 'status-free' }}">{{ 'Occupied' if slot.vehicle_number else 'Free' }}</span></td>
+              <td>{{ slot.vehicle_number or '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
