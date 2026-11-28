@@ -46,32 +46,20 @@ Built with **Python, Flask and SQLite** as the project for *E1CAB603 – Masteri
 ### Login
 ![Login page](screenshots/02-login.png)
 
-**Wrong credentials show an error (and the account locks after 3 failed attempts):**
-
-![Login error](screenshots/03-login-error.png)
-
 ### Attendant dashboard
 Free/occupied counts, vehicle entry form, vehicle exit form and the full slot table.
 
-![Attendant dashboard](screenshots/04-attendant-dashboard.png)
-
-**Duplicate entry is refused:**
-
-![Duplicate entry refused](screenshots/05-duplicate-entry.png)
+![Attendant dashboard](screenshots/03-attendant-dashboard.png)
 
 ### Exit and charge review
 The charge is calculated first (here 2 h 10 min → 3 billable hours → **Rs. 40**), then the attendant confirms payment.
 
-![Charge review](screenshots/06-charge-review.png)
-
-**After payment the slot is freed:**
-
-![Payment confirmed](screenshots/07-payment-confirmed.png)
+![Charge review](screenshots/04-charge-review.png)
 
 ### Manager dashboard
 Read-only view of all parked vehicles with slot number and entry time.
 
-![Manager dashboard](screenshots/08-manager-dashboard.png)
+![Manager dashboard](screenshots/05-manager-dashboard.png)
 
 ---
 
